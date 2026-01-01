@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Implementation-Title: mongo-swagger-api
+Implementation-Version: 1.0.0
+Built-By: tejas
+Implementation-Vendor-Id: com.example
+Build-Jdk: 1.8.0_202
+Implementation-URL: https://projects.spring.io/spring-boot/#/spring-bo
+ ot-starter-parent/mongo-swagger-api
+Created-By: Maven Integration for Eclipse
+

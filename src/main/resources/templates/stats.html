@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>MongoDB Stats</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 70%;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .source {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<h2>MongoDB Database Statistics</h2>
+
+<!-- 🔍 DB NAME INPUT FORM -->
+<form action="/stats" method="get">
+    <label>Enter Database Name:</label>
+    <input type="text" name="dbName"
+           th:value="${dbName}" required />
+    <button type="submit">Get Stats</button>
+</form>
+
+<hr>
+
+<!-- SHOW DATA ONLY IF AVAILABLE -->
+<div th:if="${stats != null}">
+
+    <p><b>Database:</b> <span th:text="${stats.database}"></span></p>
+    <p><b>Total Collections:</b> <span th:text="${stats.totalCollections}"></span></p>
+    <p><b>Database Size (KB):</b> <span th:text="${stats.databaseSizeKB}"></span></p>
+
+    <!-- 🔥 SOURCE INFO -->
+    <p class="source">
+        Data fetched from: <span th:text="${stats.source}"></span>
+    </p>
+
+    <h3>Collection Statistics</h3>
+<table>
+    <tr>
+        <th>Collection Name</th>
+        <th>Document Count</th>
+        <th>Size (KB)</th>
+    </tr>
+
+    <tr th:each="entry : ${stats.documentsPerCollection}">
+        <td th:text="${entry.key}"></td>
+
+        <!-- Document Count -->
+        <td th:text="${entry.value}"></td>
+
+        <!-- Size from sizePerCollectionKB using same key -->
+        <td th:text="${stats.sizePerCollectionKB[entry.key]}"></td>
+    </tr>
+</table>
+    
+        
+
+</div>
+
+</body>
+</html>
